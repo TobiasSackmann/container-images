@@ -65,8 +65,8 @@ python3 scripts/build.py --source ../pytorch-tests
 It launches a temporary unprivileged builder with normal OCI process isolation,
 reuses ignored `.buildkit/state`, exports `.build/training-lab/training-lab.oci.tar`
 and stops the builder. No Docker daemon, system service or host configuration is
-installed or changed. The Dockerfile runs `pip check`, imports, 16 application tests,
-2 runtime tests and all five notebooks as UID 1000. Build test runs and datasets
+installed or changed. The Dockerfile runs `pip check`, imports, the application and runtime test suites,
+and all five notebooks as UID 1000. Build test runs and datasets
 are removed or held in a BuildKit cache mount, never shipped as user workspace data.
 Pinned Python/base-image versions are retained; Debian apt packages are not pinned
 to a historical snapshot, so deployments use the final **manifest digest**.
@@ -140,3 +140,13 @@ The bootstrap generation and recovery logic belongs to `argocd-app`; off-cluster
 role setup/snapshots belong to `proxmox-k3s/setup/openbao/configure-jupyterlab.py`.
 Existing credential values and the current PKI are retained. Full cluster/secret-
 store loss still requires external backups and the original unseal material.
+
+## Harbor vulnerability reports
+
+Trivy scan-on-push is enabled for all Harbor projects, with a daily global rescan.
+The currently published training-lab and MLflow digests have successful Trivy
+reports. The first report flags 4 Critical / 122 High findings in training-lab and
+69 High findings in MLflow. The scanning policy and exact digest/report summary
+are maintained in `argocd-app/docs/harbor-scanning.md` and
+`harbor-scanning-validation.json`. These findings have not been remediated by
+merely activating the scanner; a subsequent image update needs its own validation.
