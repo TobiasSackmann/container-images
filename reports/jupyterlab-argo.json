@@ -1,0 +1,8 @@
+{
+  "application": "jupyterlab",
+  "revision": "d452ecafaf62d90e2429e1884eb138ee3c7b626f",
+  "operation": "Succeeded",
+  "health": "Healthy",
+  "sync": "Synced",
+  "bootstrap_hook_succeeded": true
+}
