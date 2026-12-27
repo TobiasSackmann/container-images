@@ -119,10 +119,24 @@ succeeded, followed by CPU inference, provenance/workspace checks and both runti
 tests (including a real authenticated Jupyter server). The temporary pod was deleted.
 The project-scoped publishing robot was revoked; node pull permissions are unchanged.
 
-The existing `mlflow/jupyterlab` Deployment was subsequently updated to this same
-published digest after explicit user approval. The corresponding GitOps values
-match locally. The `jupyterlab-runtime` Secret is not available, so this is not a
-successful full application startup. No runtime credentials or certificates were
-changed. Keep the committed GitOps values aligned with the published digest before future
-Argo synchronizations. Fields in the timestamped consumer report describe the
-state at the time of the approved live update.
+The existing `mlflow/jupyterlab` Deployment uses this published digest and is now
+Ready. Its runtime Secret is created by the idempotent, narrowly scoped bootstrap
+in `argocd-app/workloads/jupyterlab` and synchronized by ESO. The initial creation,
+repeated no-op runs, real Secret deletion/recreation, HTTPS login and actual
+WebSocket-kernel CPU training/model export have been verified. See
+`reports/jupyterlab-live.json`, `jupyterlab-recovery.json` and
+`jupyterlab-bootstrap-security.json`.
+
+```bash
+../pytorch-tests/.venv/bin/python operations/verify_jupyterlab.py
+```
+
+This explicit live verification creates one small MNIST run in MLflow and closes
+its test kernel afterward. It requires operator access to the runtime Kubernetes
+Secret; credentials are held in memory and never logged. It is not a periodic
+production training job.
+
+The bootstrap generation and recovery logic belongs to `argocd-app`; off-cluster
+role setup/snapshots belong to `proxmox-k3s/setup/openbao/configure-jupyterlab.py`.
+Existing credential values and the current PKI are retained. Full cluster/secret-
+store loss still requires external backups and the original unseal material.

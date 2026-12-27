@@ -17,8 +17,9 @@
   `training-lab-pull.json`.
 - Helm lint, chart assertions and all 8 resource server dry-runs pass. The existing
   JupyterLab Deployment's image reference was updated after explicit user approval;
-  the local GitOps values use the same published digest. The missing runtime Secret
-  still prevents full JupyterLab startup. The subsequent repository-publication step commits and pushes this prepared state.
+  the local GitOps values use the same published digest. The initial runtime-Secret blocker
+  was resolved by the subsequent idempotent bootstrap; live readiness and kernel
+  validation are now recorded in `jupyterlab-live.json`. The subsequent repository-publication step commits and pushes this prepared state.
 
 ## Findings corrected before publication
 
@@ -39,3 +40,26 @@ node registry configuration and the MLflow deployment were not modified.
 Upstream TorchLens/MLflow warnings remain visible in test/build logs; the inherited
 13 warnings did not cause test failures. Historical GPU/MIOpen limitations remain
 in the application repository's diagnostics documentation.
+
+## Runtime bootstrap and recovery
+
+The application now has a non-admin MLflow account and a generated Jupyter token
+stored in OpenBao. The role has only its own KV path; a foreign Harbor-path read
+was denied with HTTP 403. Repeated live bootstrap runs did not rotate passwords.
+Nine offline state/recovery tests pass. Deleting the generated Kubernetes Secret
+was tested: ESO recreated identical values without force-sync in about two seconds,
+and authenticated Jupyter access remained available. No OpenBao/PVC data was deleted.
+
+The first readiness check observed the old Deployment progress-deadline failure
+from the missing-Secret period. Once the Secret existed, only the never-ready
+pending Jupyter pod was recreated to clear its kubelet mount backoff. The new pod
+is Ready. Real browser/API auth, WebSocket kernel, CPU training, MLflow export and
+model inference passed. Jupyter's inherited `show_banner` option warning remains
+non-blocking; authentication and TLS were verified.
+
+A full encrypted OpenBao snapshot export was initially held by automatic review
+pending explicit user consent to its scope and destination. After that consent,
+snapshots were saved mode 0600 to the existing Git-ignored private recovery folder
+on the Tower, including a snapshot after the new KV record was created. No snapshot,
+unseal key or credential value is committed. A destructive full-cluster restore
+was not performed on the production cluster.

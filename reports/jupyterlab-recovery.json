@@ -1,0 +1,12 @@
+{
+  "checked_at_utc": "2026-12-27T20:22:45.524824+00:00",
+  "test": "Delete only generated Kubernetes runtime Secret; preserve OpenBao and application data",
+  "kubernetes_secret_recreated": true,
+  "credentials_and_ca_preserved": true,
+  "manual_force_sync_used": false,
+  "recovery_seconds": 2.14,
+  "jupyter_authenticated_status_after_recovery": 200,
+  "openbao_record_deleted": false,
+  "service_data_deleted": false,
+  "secret_values_logged": false
+}

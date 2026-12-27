@@ -1,0 +1,20 @@
+{
+  "checked_at_utc": "2026-12-27T20:21:59.223937+00:00",
+  "url": "https://jupyterlab.sackmann.local",
+  "unauthenticated_status": 403,
+  "authenticated_status": 200,
+  "lab_page_status": 200,
+  "websocket_kernel_execution": true,
+  "tls_verified": true,
+  "token_logged": false,
+  "kernel_result": {
+    "device": "cpu",
+    "mlflow_user": "training-lab",
+    "visible_experiments": 2,
+    "run_id": "7c5e0a9580474ab1940bbc4ea51757f0",
+    "mlflow_model_uri": "models:/m-aaa89280780d4ae79046982b582c418c",
+    "checkpoint_roundtrip": true,
+    "native_mlflow_inference": true,
+    "validation_accuracy": 0.25
+  }
+}

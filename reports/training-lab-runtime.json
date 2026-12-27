@@ -1,10 +1,10 @@
 {
-  "checked_at_utc": "2026-12-27T19:59:09.343430+00:00",
+  "checked_at_utc": "2026-12-27T20:26:38.401895+00:00",
   "namespace": "mlflow",
   "external_secret": "jupyterlab-runtime",
-  "external_secret_ready": false,
-  "external_secret_reason": "SecretSyncedError",
-  "provider_error": "error processing spec.dataFrom[0].extract, err: Secret does not exist",
+  "external_secret_ready": true,
+  "external_secret_reason": "SecretSynced",
+  "provider_error": null,
   "secret_store": "openbao",
   "secret_store_ready": true,
   "kv_mount": "homelab",
@@ -16,7 +16,11 @@
     "MLFLOW_TRACKING_PASSWORD",
     "ca.crt"
   ],
-  "diagnosis": "The KV record has not been provisioned; the declaration alone does not generate application credentials.",
+  "diagnosis": "Idempotent bootstrap created the KV record and non-admin MLflow user; ESO now materializes the runtime Secret.",
   "secret_values_read_or_written": false,
-  "live_configuration_changed": false
+  "live_configuration_changed": true,
+  "previous_provider_error": "error processing spec.dataFrom[0].extract, err: Secret does not exist",
+  "bootstrap_schedule": "*/10 * * * *",
+  "password_rotated": false,
+  "root_token_in_pod": false
 }

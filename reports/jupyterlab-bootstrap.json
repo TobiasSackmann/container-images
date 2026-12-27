@@ -1,0 +1,29 @@
+{
+  "checked_at_utc": "2026-12-27T20:27:39.127153+00:00",
+  "bootstrap_job_results": [
+    {
+      "runtime_created_or_recovered": true,
+      "mlflow_user": "training-lab",
+      "mlflow_user_is_admin": false,
+      "password_rotated": false
+    },
+    {
+      "runtime_created_or_recovered": false,
+      "mlflow_user": "training-lab",
+      "mlflow_user_is_admin": false,
+      "password_rotated": false
+    }
+  ],
+  "idempotent_live_rerun": true,
+  "unit_tests_passed": 9,
+  "deployment_ready": true,
+  "openbao_restore_is_prerequisite_after_total_data_loss": true,
+  "existing_credentials_rotated": false,
+  "public_ca_replaced": false,
+  "external_snapshot_created_with_explicit_approval": true,
+  "snapshot_destination": "proxmox-k3s/setup/private-recovery/openbao (Tower, gitignored, mode 0600)",
+  "backup_file_tests_passed": 2,
+  "snapshot_checksum_verified": true,
+  "snapshot_mode": "0600",
+  "live_bootstrap_matches_tested_source": true
+}
