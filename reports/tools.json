@@ -1,0 +1,20 @@
+[
+  {
+    "tool": "moby/buildkit",
+    "version": "v0.35.2",
+    "archive_sha256": "4c4f173e211d644cc02b04f6af5701d570888edcc28509e2b2835fa1cff49b67",
+    "source": "https://github.com/moby/buildkit/releases/download/v0.35.2/buildkit-v0.35.2.linux-amd64.tar.gz"
+  },
+  {
+    "tool": "rootless-containers/rootlesskit",
+    "version": "v3.4.0",
+    "archive_sha256": "1a0a0f65c557f0a4af408e2843b9d6ffbef7a14b31b97e8a0d1c42a8339a736a",
+    "source": "https://github.com/rootless-containers/rootlesskit/releases/download/v3.4.0/rootlesskit-x86_64.tar.gz"
+  },
+  {
+    "tool": "google/go-containerregistry/crane",
+    "version": "v0.22.1",
+    "archive_sha256": "0ab7a1d6932a213aed964ce97666c3077fe691c8606413674a8b3e0b9ec4cda0",
+    "source": "https://github.com/google/go-containerregistry/releases/download/v0.22.1/go-containerregistry_Linux_x86_64.tar.gz"
+  }
+]

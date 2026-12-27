@@ -1,0 +1,14 @@
+{
+  "checked_at_utc": "2026-12-27T19:52:01.017314+00:00",
+  "deployment": "mlflow/jupyterlab",
+  "previous_image": "harbor.sackmann.local/homelab/training-lab@sha256:75101efee12649501fafec421f1f8108f8d3993c552537370227cfa4445ad787",
+  "image": "harbor.sackmann.local/homelab/training-lab@sha256:565494ec089a0cb114364d817bcf9299990399af7e11b8c28efd4cf6695924c1",
+  "image_only_patch": true,
+  "registry_digest_verified": true,
+  "runtime_secret_available": false,
+  "argocd_sync_triggered": false,
+  "git_changes_pushed": false,
+  "certificates_changed": false,
+  "explicit_user_approval": true,
+  "note": "Local GitOps values match this image. Commit/sync them before a later Argo reconciliation."
+}

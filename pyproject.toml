@@ -1,0 +1,6 @@
+[tool.pytest.ini_options]
+testpaths = ["tests", "images/training-lab/tests"]
+pythonpath = ["scripts", "images/training-lab/runtime"]
+
+[tool.ruff]
+line-length = 100

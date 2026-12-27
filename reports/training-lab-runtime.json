@@ -1,0 +1,22 @@
+{
+  "checked_at_utc": "2026-12-27T19:59:09.343430+00:00",
+  "namespace": "mlflow",
+  "external_secret": "jupyterlab-runtime",
+  "external_secret_ready": false,
+  "external_secret_reason": "SecretSyncedError",
+  "provider_error": "error processing spec.dataFrom[0].extract, err: Secret does not exist",
+  "secret_store": "openbao",
+  "secret_store_ready": true,
+  "kv_mount": "homelab",
+  "kv_key": "mlflow/jupyterlab-runtime",
+  "logical_path": "homelab/mlflow/jupyterlab-runtime",
+  "required_fields": [
+    "JUPYTER_TOKEN",
+    "MLFLOW_TRACKING_USERNAME",
+    "MLFLOW_TRACKING_PASSWORD",
+    "ca.crt"
+  ],
+  "diagnosis": "The KV record has not been provisioned; the declaration alone does not generate application credentials.",
+  "secret_values_read_or_written": false,
+  "live_configuration_changed": false
+}

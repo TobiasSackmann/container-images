@@ -1,0 +1,20 @@
+{
+  "image": "harbor.sackmann.local/homelab/mlflow",
+  "manifest_digest": "sha256:9f9b16bd6606bcc2ea67252eed2e4ce9c860e7ac5a7662a0bf220b85473165d6",
+  "release_tag": "3.18.1-1",
+  "published": true,
+  "registry_verified": true,
+  "rebuilt": false,
+  "source_moved_from": "argocd-app/images/mlflow",
+  "source_unchanged": true,
+  "source_sha256": {
+    "images/mlflow/Dockerfile": "27d9ee4c7e6a8655e809908b5ed60c6181402b4c8899d7d7a1eb2a8798254070",
+    "images/mlflow/README.md": "682ed3b0db739bd4f3923e517667838ce89e2c4e44501e57dcc3705c3ca1cfb1",
+    "images/mlflow/requirements-runtime.txt": "74a8ff89ef7d5d501484709c40680b39a6f31f2ef2d15e72e07457fa6f73c094"
+  },
+  "deployed_consumers": [
+    "mlflow",
+    "mlflowDbMigration"
+  ],
+  "deployment_image_changed": false
+}

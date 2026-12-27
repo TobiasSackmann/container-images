@@ -1,0 +1,40 @@
+{
+  "image": "harbor.sackmann.local/homelab/training-lab@sha256:565494ec089a0cb114364d817bcf9299990399af7e11b8c28efd4cf6695924c1",
+  "namespace": "mlflow",
+  "pod": "training-lab-registry-check-355e52ed",
+  "node": "selfhosting-server",
+  "phase": "Succeeded",
+  "image_pull_policy": "Always",
+  "uses_existing_node_registry_credentials": true,
+  "image_ids": [
+    "harbor.sackmann.local/homelab/training-lab@sha256:565494ec089a0cb114364d817bcf9299990399af7e11b8c28efd4cf6695924c1"
+  ],
+  "exit_codes": [
+    0
+  ],
+  "logs": "PASS: CPU forward, source provenance and initial workspace\n..                                                                       [100%]\n2 passed in 2.00s\n",
+  "events": [
+    {
+      "reason": "Scheduled",
+      "message": "Successfully assigned mlflow/training-lab-registry-check-355e52ed to selfhosting-server"
+    },
+    {
+      "reason": "Pulling",
+      "message": "Pulling image \"harbor.sackmann.local/homelab/training-lab@sha256:565494ec089a0cb114364d817bcf9299990399af7e11b8c28efd4cf6695924c1\""
+    },
+    {
+      "reason": "Pulled",
+      "message": "Successfully pulled image \"harbor.sackmann.local/homelab/training-lab@sha256:565494ec089a0cb114364d817bcf9299990399af7e11b8c28efd4cf6695924c1\" in 30.812s (30.812s including waiting). Image size: 779509029 bytes."
+    },
+    {
+      "reason": "Created",
+      "message": "Container created"
+    },
+    {
+      "reason": "Started",
+      "message": "Container started"
+    }
+  ],
+  "production_workload_changed": false,
+  "temporary_pod_deleted": true
+}

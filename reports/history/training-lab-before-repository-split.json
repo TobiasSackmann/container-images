@@ -1,0 +1,22 @@
+{
+  "image_manifest_digest": "sha256:75101efee12649501fafec421f1f8108f8d3993c552537370227cfa4445ad787",
+  "config_digest": "sha256:6e2bfe0bb8b4ae9fdfa109c84d66f214a9d59c8fe07ddec421913e9c21671741",
+  "archive": "/home/tobias/Projects/container-images/.buildkit/training-lab.oci.tar",
+  "archive_bytes": 779963904,
+  "verified_oci_blobs": 24,
+  "user": "1000:1000",
+  "platform": "linux/amd64",
+  "pytest_passed": 18,
+  "notebooks_passed": 5,
+  "normal_oci_process_isolation": true,
+  "registry_published": false,
+  "kubernetes_deployed": false,
+  "tools": {
+    "moby/buildkit": "v0.35.2",
+    "rootless-containers/rootlesskit": "v3.4.0"
+  },
+  "base_image": "python:3.13-slim-bookworm@sha256:e7eb637a371cde6969075753238611dfda78dc9eeea4b5790708ebf4f1addee7",
+  "dockerfile_sha256": "e7fb1decbfafb0e678f010ad9b71d8cd775466bf5dc1f172fda58d1eea9fe7b6",
+  "modern_notebooks": true,
+  "historical_build": true
+}

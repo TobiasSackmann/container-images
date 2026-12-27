@@ -1,0 +1,32 @@
+{
+  "image": "harbor.sackmann.local/homelab/training-lab",
+  "manifest_digest": "sha256:565494ec089a0cb114364d817bcf9299990399af7e11b8c28efd4cf6695924c1",
+  "config_digest": "sha256:04b0f8a4237fc64463f999fbe7512f072d171172f1a4c0523d8015b566583faa",
+  "archive": ".build/training-lab/training-lab.oci.tar",
+  "archive_bytes": 779533312,
+  "platform": "linux/amd64",
+  "user": "1000:1000",
+  "normal_oci_process_isolation": true,
+  "source_manifest": ".build/training-lab/source/source-manifest.json",
+  "training_source_sha256": "c0105cd975ca7c1e6b615896012e17b3c0e8e031d33cd45b832ad2fe73d66a24",
+  "image_source_sha256": "37b2a51c6ea790a87ccf5365c8ba032056b50efee1870734834e924b6675c1b2",
+  "application_git_commit": "22499a9c10f68e6e2e43d00897254b595277151c",
+  "application_git_dirty": true,
+  "container_tests_passed": 18,
+  "notebooks_passed": 5,
+  "notebooks": [
+    "01-mnist-mlp.ipynb",
+    "02-mnist-cnn.ipynb",
+    "03-training-diagnostics-and-architectures.ipynb",
+    "04-representations-and-attribution.ipynb",
+    "05-character-language-models.ipynb"
+  ],
+  "published": true,
+  "release_tag": "0.1.0-1",
+  "registry_digest": "sha256:565494ec089a0cb114364d817bcf9299990399af7e11b8c28efd4cf6695924c1",
+  "verified_oci_blobs": 26,
+  "tls_verification": true,
+  "published_at_utc": "2026-12-27T19:47:40.327274+00:00",
+  "publication_credentials": "Temporary homelab project robot; revoked after use",
+  "harbor_project_private": true
+}
